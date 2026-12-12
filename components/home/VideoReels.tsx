@@ -171,7 +171,7 @@ export default function VideoReels({ filterCategory, limit, showTitle = true }: 
             <div className={styles.header}>
               <span className="section-label">🎬 Lensa Aktivitas</span>
               <h2 className="heading-2" id="reels-heading">
-                Amana <span style={{ color: 'var(--color-primary)' }}>Reels</span>
+                Amana <span style={{ color: 'var(--color-primary-dark)' }}>Reels</span>
               </h2>
               <p className={styles.subtitle}>
                 Intip keseruan langsung anak-anak daycare melalui dokumentasi video reels singkat kami.

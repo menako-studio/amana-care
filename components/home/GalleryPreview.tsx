@@ -54,7 +54,7 @@ export default function GalleryPreview() {
           <div className={styles.header}>
             <span className="section-label">📸 Galeri</span>
             <h2 className="heading-2" id="gallery-heading">
-              Momen bersama di <span style={{ color: 'var(--color-primary)' }}>Amana Care</span>
+              Momen bersama di <span style={{ color: 'var(--color-primary-dark)' }}>Amana Care</span>
             </h2>
             <p className={styles.subtitle}>
               Setiap hari adalah petualangan baru yang penuh tawa dan pembelajaran.

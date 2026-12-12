@@ -85,13 +85,13 @@
 
 .tab:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-ink);
 }
 
 .tabActive {
   background: var(--color-primary);
   border-color: var(--color-primary);
-  color: var(--color-white);
+  color: var(--color-on-primary);
 }
 
 /* Grid */
@@ -121,7 +121,7 @@
 .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 180, 216, 0.8), rgba(0, 119, 182, 0.4));
+  background: linear-gradient(to top, rgba(11, 106, 133, 0.92), rgba(11, 106, 133, 0.55));
   opacity: 0;
   transition: opacity var(--transition-base);
   display: flex;
@@ -256,12 +256,12 @@
 }
 
 .mediaTypeBtn:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-ink);
 }
 
 .mediaTypeBtnActive {
   background: var(--color-primary);
-  color: var(--color-white) !important;
+  color: var(--color-on-primary) !important;
   box-shadow: var(--shadow-sm);
 }
 

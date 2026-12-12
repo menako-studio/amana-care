@@ -163,7 +163,7 @@ export default function Kontak() {
                   <div className={styles.infoList}>
                     <div className={styles.infoItem}>
                       <div className={`icon-container ${styles.infoIcon}`} style={{ background: 'rgba(0, 180, 216, 0.12)' }}>
-                        <MapPin size={20} color="var(--color-primary)" />
+                        <MapPin size={20} color="var(--color-primary-dark)" />
                       </div>
                       <div>
                         <p className={styles.infoLabel}>Alamat</p>
@@ -211,7 +211,7 @@ export default function Kontak() {
 
                     <div className={styles.infoItem}>
                       <div className={`icon-container ${styles.infoIcon}`} style={{ background: 'rgba(57, 194, 231, 0.12)' }}>
-                        <Mail size={20} color="var(--color-primary)" />
+                        <Mail size={20} color="var(--color-primary-dark)" />
                       </div>
                       <div>
                         <p className={styles.infoLabel}>Email</p>

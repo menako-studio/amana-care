@@ -26,7 +26,7 @@ export default function GlobalError({
             style={{
               padding: '10px 20px',
               backgroundColor: '#39C2E7',
-              color: '#fff',
+              color: '#1A1A2E',
               border: 'none',
               borderRadius: '8px',
               cursor: 'pointer',
@@ -35,7 +35,7 @@ export default function GlobalError({
           >
             Coba Lagi
           </button>
-          <Link href="/" style={{ color: '#39C2E7', textDecoration: 'none' }}>
+          <Link href="/" style={{ color: '#0B6A85', textDecoration: 'none' }}>
             Kembali ke Beranda
           </Link>
         </div>

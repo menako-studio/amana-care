@@ -106,7 +106,7 @@
   font-family: var(--font-display);
   font-weight: 900;
   font-size: var(--text-4xl);
-  color: var(--color-primary-light);
+  color: var(--color-primary-dark);
   line-height: 1;
 }
 

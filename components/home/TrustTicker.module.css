@@ -30,7 +30,7 @@
   align-items: center;
   gap: var(--space-3);
   padding: 0 var(--space-4);
-  color: white;
+  color: var(--color-on-primary);
   flex-shrink: 0;
 }
 

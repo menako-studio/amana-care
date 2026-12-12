@@ -45,11 +45,11 @@
 
 .tab:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-ink);
 }
 
 .tabActive {
-  color: var(--color-white) !important;
+  color: var(--color-on-primary) !important;
   border-color: transparent !important;
 }
 

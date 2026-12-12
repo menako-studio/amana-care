@@ -62,12 +62,12 @@
 }
 
 .link:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-ink);
   background: rgba(0, 180, 216, 0.08);
 }
 
 .link.active {
-  color: var(--color-primary);
+  color: var(--color-primary-ink);
   background: rgba(0, 180, 216, 0.1);
 }
 
@@ -92,7 +92,7 @@
 
 .menuToggle:hover {
   background: var(--color-light-gray);
-  color: var(--color-primary);
+  color: var(--color-primary-ink);
 }
 
 /* Mobile Overlay */
@@ -141,7 +141,7 @@
 
 .mobileLink:hover,
 .mobileLinkActive {
-  color: var(--color-primary);
+  color: var(--color-primary-ink);
   padding-left: var(--space-4);
 }
 

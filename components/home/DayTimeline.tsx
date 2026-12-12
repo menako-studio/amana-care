@@ -20,7 +20,7 @@ export default function DayTimeline() {
           <div className={styles.header}>
             <span className="section-label">🕐 Jadwal Harian</span>
             <h2 className="heading-2" id="timeline-heading">
-              Sehari di <span style={{ color: 'var(--color-primary)' }}>Amana Care</span>
+              Sehari di <span style={{ color: 'var(--color-primary-dark)' }}>Amana Care</span>
             </h2>
             <p className={styles.subtitle}>
               Setiap momen dirancang dengan cermat untuk mendukung tumbuh kembang optimal si kecil.
