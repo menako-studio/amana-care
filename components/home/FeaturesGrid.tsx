@@ -53,7 +53,7 @@ export default function FeaturesGrid() {
       <div className="container">
         <ScrollReveal direction="up">
           <div className={styles.header}>
-            <span className="section-label">✨ Mengapa Amana Care</span>
+            <span className="section-label">Mengapa Amana Care</span>
             <h2 className="heading-2" id="features-heading">
               Semua yang si kecil butuhkan,<br />
               <span style={{ color: 'var(--color-primary-dark)' }}>ada di sini.</span>

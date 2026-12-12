@@ -253,7 +253,6 @@ export default function TentangKami() {
                       <div className={styles.misiIconBox} style={{ background: misi.bg }}>
                         <Icon size={24} color={misi.color} />
                       </div>
-                      <span className={styles.misiNumber}>{misi.num}</span>
                     </div>
                     <h4 className={styles.misiCardTitle}>{misi.title}</h4>
                     <p className={styles.misiCardDesc}>{misi.desc}</p>

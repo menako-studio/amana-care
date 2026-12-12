@@ -25,9 +25,10 @@ export default function AnnouncementBar() {
   return (
     <div className={styles.bar} role="banner">
       <div className={styles.content}>
-        <span className={styles.emoji}>🎉</span>
+        <span className={styles.emoji} aria-hidden="true">🎉</span>
         <p className={styles.text}>
-          <strong>Pendaftaran Agustus 2026 Dibuka!</strong> Slot terbatas — hubungi kami sekarang.
+          <strong>Pendaftaran Agustus 2026 Dibuka!</strong>{' '}
+          <span className={styles.more}>Slot terbatas — hubungi kami sekarang.</span>
         </p>
         <a
           href="https://wa.me/6281513075155?text=Halo%20Amana%20Care!%20Saya%20ingin%20info%20pendaftaran."

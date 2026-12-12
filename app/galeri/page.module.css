@@ -245,7 +245,7 @@
 .mediaTypeBtn {
   padding: 0.75rem 1.75rem;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--text-base);
   color: var(--color-charcoal);
   border-radius: var(--radius-full);
@@ -335,7 +335,7 @@
 
 .infoCardTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--text-2xl);
   color: var(--color-charcoal);
   margin-bottom: var(--space-3);

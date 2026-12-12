@@ -84,7 +84,7 @@
 
 .panelTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--text-3xl);
   color: var(--color-charcoal);
 }
@@ -143,7 +143,7 @@
 
 .visualTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--text-xl);
   color: var(--color-charcoal);
 }
@@ -177,7 +177,7 @@
 
 .vsNum {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 700;
   font-size: var(--text-2xl);
   line-height: 1;
 }

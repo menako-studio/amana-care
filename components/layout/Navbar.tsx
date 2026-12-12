@@ -127,7 +127,7 @@ export default function Navbar() {
                   trackCTAClick('Navbar Mobile Daftar Sekarang', '/kontak')
                 }}
               >
-                Daftar Sekarang 🎉
+                Daftar Sekarang
               </Link>
             </div>
           </nav>

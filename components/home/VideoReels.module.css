@@ -187,7 +187,7 @@
 .zoomText {
   color: var(--color-white);
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--text-sm);
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -208,7 +208,7 @@
 
 .cardTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--text-lg);
   margin-bottom: var(--space-1);
 }
@@ -316,7 +316,7 @@
 
 .lightboxTitle {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 700;
   font-size: var(--text-3xl);
   color: var(--color-charcoal);
   line-height: 1.2;

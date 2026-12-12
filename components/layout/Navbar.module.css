@@ -130,7 +130,7 @@
 
 .mobileLink {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2rem, 6vw, 2.75rem);
   color: var(--color-charcoal);
   padding: var(--space-3) 0;

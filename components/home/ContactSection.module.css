@@ -102,7 +102,7 @@
 
 .successTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--text-xl);
   color: var(--color-charcoal);
 }
@@ -134,7 +134,7 @@
 
 .infoTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--text-xl);
   color: var(--color-charcoal);
 }

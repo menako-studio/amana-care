@@ -28,13 +28,13 @@ const photos = [
   },
   { 
     src: '/images/assets/preschool_girl_holding_blue_paper_cone_craft.jpg', 
-    alt: 'Aktivitas melukis media kapas meningkatkan kreativitas & motorik halus anak', 
+    alt: 'Anak prasekolah memegang kerucut kertas biru hasil prakarya', 
     span: 'normal',
     objectPosition: 'center 40%'
   },
   { 
     src: '/images/assets/toddler_finger_painting_colorful_paper_plates_art.webp', 
-    alt: 'Eksplorasi bermain dan komunikasi anak-anak di area Amana Care Bintaro', 
+    alt: 'Balita melukis dengan jari di atas piring kertas berwarna', 
     span: 'wide',
     objectPosition: 'center 70%'
   },

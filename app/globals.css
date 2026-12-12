@@ -36,9 +36,8 @@
   --color-text-muted: var(--color-gray);
   --color-surface: var(--color-white);
 
-  /* Typography */
-  --font-display: 'Quicksand', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  /* Typography: --font-display / --font-body come from next/font (lib/fonts.ts),
+     which includes size-adjusted fallbacks that prevent layout shift on load. */
 
   /* Type Scale */
   --text-xs: 0.75rem;
@@ -164,7 +163,7 @@ ul, ol {
 /* --- Typography Utility --- */
 .heading-display {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: var(--color-charcoal);
@@ -172,7 +171,7 @@ ul, ol {
 
 .heading-1 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2.5rem, 6vw, var(--text-7xl));
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -180,7 +179,7 @@ ul, ol {
 
 .heading-2 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(1.75rem, 4vw, var(--text-4xl));
   line-height: 1.2;
   letter-spacing: -0.02em;

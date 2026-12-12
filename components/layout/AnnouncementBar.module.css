@@ -71,9 +71,11 @@
 }
 
 @media (max-width: 640px) {
-  .text strong {
-    display: none;
+  .bar {
+    padding: 0 var(--space-10);
   }
+  /* Keep the announcement itself; drop the secondary phrase and the button */
+  .more,
   .cta {
     display: none;
   }
