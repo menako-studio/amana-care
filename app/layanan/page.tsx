@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { buildPageMetadata } from '@/lib/seo'
 import Image from 'next/image'
 import { Check, Wifi, UserCheck, Wind, Baby, Zap } from 'lucide-react'
 import ScrollReveal from '@/components/ui/ScrollReveal'
@@ -6,23 +7,12 @@ import styles from './page.module.css'
 import LayananWACTA from './LayananWACTA'
 import { LayananTrackedLink } from './LayananClientButtons'
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Biaya & Paket Daycare Bintaro Sektor 7 | Amana Care',
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Biaya & Paket Daycare Bintaro Sektor 7 | Amana Care',
   description:
     'Paket daycare harian & bulanan Bintaro Sektor 7 (6 bln – 6 th) + Parents Working Space. Termasuk CCTV, makan 3x, laporan WA, & psikolog anak.',
-  alternates: {
-    canonical: 'https://www.amanacare.id/layanan',
-  },
-  openGraph: {
-    title: 'Biaya & Paket Daycare Bintaro Sektor 7 | Amana Care',
-    description:
-      'Paket daycare harian & bulanan Bintaro Sektor 7 (6 bln – 6 th) + Parents Working Space. Termasuk CCTV, makan 3x, laporan WA, & psikolog anak.',
-    url: 'https://www.amanacare.id/layanan',
-    type: 'website',
-  },
-}
+  path: '/layanan',
+})
 
 const layananJsonLd = {
   '@context': 'https://schema.org',
