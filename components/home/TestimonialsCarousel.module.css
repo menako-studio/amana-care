@@ -161,23 +161,36 @@
 
 .dots {
   display: flex;
-  gap: var(--space-2);
 }
 
+/* 24x24 hit area (WCAG 2.5.8); the visible dot is drawn by ::before */
 .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.25);
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
   border: none;
   cursor: pointer;
+}
+
+.dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.25);
   transition: all var(--transition-base);
 }
 
 .dotActive {
-  background: var(--color-primary);
+  min-width: 32px;
+}
+
+.dotActive::before {
   width: 24px;
-  border-radius: var(--radius-full);
+  background: var(--color-primary);
 }
 
 @media (max-width: 640px) {

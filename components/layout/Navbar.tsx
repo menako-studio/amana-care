@@ -95,7 +95,11 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile Overlay Menu */}
-      <div className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`} aria-hidden={!menuOpen}>
+      <div
+        className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}
+        data-mobile-menu
+        inert={!menuOpen}
+      >
         <div className={styles.mobileMenuInner}>
           <nav className={styles.mobileLinks}>
             {navLinks.map((link, i) => (

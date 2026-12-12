@@ -110,7 +110,7 @@ export default function TestimonialsCarousel() {
                     <div className={styles.quoteIcon} aria-hidden="true">&ldquo;</div>
                     <p className={styles.text}>{item.text}</p>
 
-                    <div className={styles.stars} aria-label={`${item.rating} bintang dari 5`}>
+                    <div className={styles.stars} role="img" aria-label={`${item.rating} bintang dari 5`}>
                       {Array.from({ length: item.rating }).map((_, i) => (
                         <Star key={i} size={18} fill="#FFD166" color="#FFD166" aria-hidden="true" />
                       ))}

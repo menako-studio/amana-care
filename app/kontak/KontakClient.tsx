@@ -159,7 +159,7 @@ export default function Kontak() {
             <ScrollReveal direction="left">
               <div className={styles.infoSide}>
                 <div className={styles.infoCard}>
-                  <h3 className={styles.infoTitle}>Informasi Kontak &amp; Lokasi</h3>
+                  <h2 className={styles.infoTitle}>Informasi Kontak &amp; Lokasi</h2>
                   <div className={styles.infoList}>
                     <div className={styles.infoItem}>
                       <div className={`icon-container ${styles.infoIcon}`} style={{ background: 'rgba(0, 180, 216, 0.12)' }}>
@@ -283,7 +283,7 @@ export default function Kontak() {
                 {method === 'visit' ? (
                   !submittedVisit ? (
                     <form className={styles.form} onSubmit={handleVisitSubmit} noValidate>
-                      <h3 className={styles.formTitle}>Form Jadwalkan Site Visit</h3>
+                      <h2 className={styles.formTitle}>Form Jadwalkan Site Visit</h2>
                       <p className={styles.formDesc}>Pilih tanggal &amp; waktu kunjungan Anda untuk dikonfirmasi via WhatsApp.</p>
 
                       <div className={styles.field}>
@@ -396,7 +396,7 @@ export default function Kontak() {
                   ) : (
                     <div className={styles.success}>
                       <CheckCircle size={48} color="var(--color-green)" />
-                      <h3 className={styles.successTitle}>Pengajuan Kunjungan Terkirim!</h3>
+                      <h2 className={styles.successTitle}>Pengajuan Kunjungan Terkirim!</h2>
                       <p className={styles.successText}>
                         WhatsApp web/aplikasi sedang dibuka. Tim kami akan segera mengonfirmasi jadwal kunjungan Anda. Terima kasih!
                       </p>
@@ -407,7 +407,7 @@ export default function Kontak() {
                   )
                 ) : !submitted ? (
                   <form className={styles.form} onSubmit={handleSubmit} noValidate>
-                    <h3 className={styles.formTitle}>Form Pendaftaran / Tanya Info</h3>
+                    <h2 className={styles.formTitle}>Form Pendaftaran / Tanya Info</h2>
                     <p className={styles.formDesc}>Hubungi kami langsung via tombol kirim untuk membuka chat WhatsApp.</p>
 
                     <div className={styles.field}>
@@ -490,7 +490,7 @@ export default function Kontak() {
                 ) : (
                   <div className={styles.success}>
                     <CheckCircle size={48} color="var(--color-green)" />
-                    <h3 className={styles.successTitle}>Pesan Anda Telah Terkirim!</h3>
+                    <h2 className={styles.successTitle}>Pesan Anda Telah Terkirim!</h2>
                     <p className={styles.successText}>
                       WhatsApp web/aplikasi sedang dibuka. Tim kami akan segera menanggapi pertanyaan Anda. Terima kasih!
                     </p>

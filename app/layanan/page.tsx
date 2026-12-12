@@ -574,7 +574,7 @@ export default function Layanan() {
                           <Icon size={20} color="var(--color-primary-dark)" />
                         </div>
                         <div>
-                          <h4 className={styles.wsFeatTitle}>{feat.title}</h4>
+                          <h3 className={styles.wsFeatTitle}>{feat.title}</h3>
                           <p className={styles.wsFeatDesc}>{feat.desc}</p>
                         </div>
                       </div>

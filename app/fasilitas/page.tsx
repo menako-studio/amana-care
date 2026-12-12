@@ -153,7 +153,7 @@ export default function Fasilitas() {
                   </div>
                   <div className={styles.areaContent}>
                     <span className={styles.areaIndex}>0{i + 1}</span>
-                    <h3 className="heading-3">{area.title}</h3>
+                    <h2 className="heading-3">{area.title}</h2>
                     <p className={styles.areaDesc}>{area.desc}</p>
                   </div>
                 </div>
