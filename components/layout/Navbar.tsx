@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import styles from './Navbar.module.css'
 import { trackCTAClick } from '@/lib/analytics'
+import { lockSmoothScroll } from '@/lib/lenis-instance'
 
 const navLinks = [
   { href: '/tentang-kami', label: 'Tentang Kami' },
@@ -34,7 +35,11 @@ export default function Navbar() {
     } else {
       document.body.style.overflow = ''
     }
-    return () => { document.body.style.overflow = '' }
+    lockSmoothScroll(menuOpen)
+    return () => {
+      document.body.style.overflow = ''
+      lockSmoothScroll(false)
+    }
   }, [menuOpen])
 
   const navClass = [

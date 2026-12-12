@@ -5,18 +5,16 @@ import { trackWhatsAppOpen } from '@/lib/analytics'
 
 export default function WhatsAppFloat() {
   return (
-    <aside aria-label="Chat WhatsApp">
+    <aside aria-label="Chat WhatsApp" className={styles.root}>
       <a
         href="https://wa.me/6281513075155?text=Halo%20Amana%20Care!%20Saya%20ingin%20bertanya%20tentang%20daycare."
         target="_blank"
         rel="noopener noreferrer"
         className={styles.float}
-        aria-label="Chat dengan Amana Care via WhatsApp"
+        aria-label="Chat Sekarang via WhatsApp Amana Care"
         id="whatsapp-float-btn"
         onClick={() => trackWhatsAppOpen('float_button')}
       >
-        <span className={styles.ring} aria-hidden="true" />
-        <span className={styles.ring2} aria-hidden="true" />
         <div className={styles.icon}>
           <svg
             viewBox="0 0 24 24"

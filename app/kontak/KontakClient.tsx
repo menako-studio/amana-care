@@ -521,19 +521,32 @@ export default function Kontak() {
           <div className={styles.faqList}>
             {faqs.map((faq, idx) => (
               <ScrollReveal key={idx} direction="up" delay={idx * 60}>
-                <div
-                  className={`${styles.faqItem} ${openFaq === idx ? styles.faqOpen : ''}`}
-                  onClick={() => {
-                    const next = openFaq === idx ? null : idx
-                    setOpenFaq(next)
-                    if (next !== null) trackFAQOpen(faq.q, idx)
-                  }}
-                >
-                  <button className={styles.faqQuestion}>
+                <div className={`${styles.faqItem} ${openFaq === idx ? styles.faqOpen : ''}`}>
+                  <button
+                    type="button"
+                    className={styles.faqQuestion}
+                    id={`faq-q-${idx}`}
+                    aria-expanded={openFaq === idx}
+                    aria-controls={`faq-a-${idx}`}
+                    onClick={() => {
+                      const next = openFaq === idx ? null : idx
+                      setOpenFaq(next)
+                      if (next !== null) trackFAQOpen(faq.q, idx)
+                    }}
+                  >
                     <span>{faq.q}</span>
-                    {openFaq === idx ? <Minus size={18} /> : <Plus size={18} />}
+                    {openFaq === idx ? (
+                      <Minus size={18} aria-hidden="true" />
+                    ) : (
+                      <Plus size={18} aria-hidden="true" />
+                    )}
                   </button>
-                  <div className={styles.faqAnswer}>
+                  <div
+                    className={styles.faqAnswer}
+                    id={`faq-a-${idx}`}
+                    role="region"
+                    aria-labelledby={`faq-q-${idx}`}
+                  >
                     <div className={styles.faqAnswerInner}>
                       <p>{faq.a}</p>
                     </div>

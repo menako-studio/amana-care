@@ -45,7 +45,6 @@
   border-radius: 0;
   top: 20%;
   right: 8%;
-  animation: float 5s ease-in-out infinite 1s;
 }
 
 .shapeDot1 {
@@ -55,7 +54,6 @@
   opacity: 0.5;
   top: 30%;
   left: 10%;
-  animation: float 3s ease-in-out infinite;
 }
 
 .shapeDot2 {
@@ -65,7 +63,6 @@
   opacity: 0.5;
   bottom: 30%;
   right: 15%;
-  animation: float 4s ease-in-out infinite 2s;
 }
 
 /* Inner Grid */
@@ -237,13 +234,11 @@
 .floatTag1 {
   top: 1rem;
   left: -1rem;
-  animation: float 3.5s ease-in-out infinite;
 }
 
 .floatTag2 {
   bottom: 4rem;
   right: -0.5rem;
-  animation: float 3.5s ease-in-out infinite 1.8s;
 }
 
 /* Wave */

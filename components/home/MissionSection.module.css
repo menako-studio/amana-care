@@ -102,7 +102,7 @@
   padding: var(--space-4);
   background: var(--color-light-gray);
   border-radius: var(--radius-xl);
-  transition: all var(--transition-base);
+  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base), opacity var(--transition-base);
 }
 
 .value:hover {

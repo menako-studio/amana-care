@@ -1,47 +1,38 @@
-.float {
+/* The shadow lives on the wrapper because clip-path would cut off a box-shadow */
+.root {
   position: fixed;
   bottom: 2rem;
   right: 2rem;
   z-index: 200;
+  filter: drop-shadow(0 8px 20px rgba(37, 211, 102, 0.4));
+  /* The wrapper is as wide as the expanded pill; only the visible part may take clicks */
+  pointer-events: none;
+}
+
+/* Collapsed: only the icon circle on the right is visible. Expanded on hover/focus. */
+.float {
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
-  gap: 0;
   background: #25D366;
-  color: white;
-  border-radius: var(--radius-full);
-  box-shadow: 0 8px 32px rgba(37, 211, 102, 0.4);
-  transition: all var(--transition-spring);
-  overflow: hidden;
-  width: 3.5rem;
+  /* Charcoal keeps the icon and label above 4.5:1; white on this green is only 2:1 */
+  color: var(--color-charcoal);
   height: 3.5rem;
+  border-radius: var(--radius-full);
   text-decoration: none;
+  pointer-events: auto;
+  clip-path: inset(0 0 0 calc(100% - 3.5rem) round 1.75rem);
+  transition: clip-path var(--transition-out);
 }
 
-.float:hover {
-  width: 11rem;
-  box-shadow: 0 12px 40px rgba(37, 211, 102, 0.5);
-  transform: translateY(-2px);
+.float:hover,
+.float:focus-visible {
+  clip-path: inset(0 0 0 0 round 1.75rem);
 }
 
-.ring {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: #25D366;
-  animation: pulse-ring 2.5s ease-out infinite;
-}
-
-.ring2 {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: #25D366;
-  animation: pulse-ring 2.5s ease-out infinite 0.8s;
-}
-
-@keyframes pulse-ring {
-  0% { transform: scale(1); opacity: 0.6; }
-  100% { transform: scale(1.6); opacity: 0; }
+.float:focus-visible {
+  outline: 3px solid var(--color-charcoal);
+  outline-offset: -4px;
 }
 
 .icon {
@@ -51,8 +42,6 @@
   width: 3.5rem;
   height: 3.5rem;
   flex-shrink: 0;
-  position: relative;
-  z-index: 1;
 }
 
 .label {
@@ -60,21 +49,11 @@
   font-weight: 700;
   font-size: var(--text-sm);
   white-space: nowrap;
-  opacity: 0;
-  transform: translateX(-8px);
-  transition: opacity var(--transition-base) 0.1s, transform var(--transition-base) 0.1s;
-  position: relative;
-  z-index: 1;
-  padding-right: var(--space-4);
-}
-
-.float:hover .label {
-  opacity: 1;
-  transform: translateX(0);
+  padding-left: var(--space-5);
 }
 
 @media (max-width: 640px) {
-  .float {
+  .root {
     bottom: 1.25rem;
     right: 1.25rem;
   }

@@ -110,9 +110,10 @@ export default function ProgramTabs() {
         </ScrollReveal>
 
         {/* Tab Content */}
-        <ScrollReveal key={activeTab} direction="up" delay={50}>
+        <ScrollReveal direction="up">
           <div
-            className={styles.panel}
+            key={active.id}
+            className={`${styles.panel} ${styles.panelSwap}`}
             role="tabpanel"
             id={`panel-${active.id}`}
             aria-labelledby={`tab-${active.id}`}

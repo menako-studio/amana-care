@@ -59,7 +59,7 @@
   font-family: var(--font-body);
   font-size: var(--text-sm);
   color: var(--color-charcoal);
-  transition: all var(--transition-base);
+  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base), opacity var(--transition-base);
 }
 
 .input:focus {
@@ -245,7 +245,7 @@
   font-size: var(--text-sm);
   color: var(--color-gray);
   border-radius: var(--radius-lg);
-  transition: all var(--transition-base);
+  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base), opacity var(--transition-base);
   text-align: center;
 }
 

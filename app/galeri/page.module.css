@@ -80,7 +80,7 @@
   border: 2px solid var(--color-border);
   border-radius: var(--radius-full);
   cursor: pointer;
-  transition: all var(--transition-base);
+  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base), opacity var(--transition-base);
 }
 
 .tab:hover {
@@ -141,7 +141,6 @@
 }
 
 .zoomIcon {
-  animation: float 3s ease-in-out infinite;
 }
 
 .tag {
@@ -250,7 +249,7 @@
   font-size: var(--text-base);
   color: var(--color-charcoal);
   border-radius: var(--radius-full);
-  transition: all var(--transition-base);
+  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base), opacity var(--transition-base);
   background: transparent;
   cursor: pointer;
 }

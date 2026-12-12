@@ -50,12 +50,11 @@
   cursor: pointer;
   aspect-ratio: 9 / 16;
   box-shadow: var(--shadow-md);
-  transition: transform var(--transition-spring), box-shadow var(--transition-spring);
-  will-change: transform, box-shadow;
+  transition: transform var(--transition-out), box-shadow var(--transition-out);
 }
 
 .card:hover {
-  transform: translateY(-8px) scale(1.02);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-xl);
 }
 
@@ -114,7 +113,7 @@
   align-items: center;
   justify-content: center;
   z-index: 5;
-  transition: background var(--transition-fast) ease, transform var(--transition-spring);
+  transition: background var(--transition-fast) ease, transform var(--transition-out);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -146,7 +145,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--transition-spring);
+  transition: transform var(--transition-out);
 }
 
 .card:hover .playIcon {
@@ -182,7 +181,7 @@
 .zoomIcon {
   color: var(--color-white);
   margin-bottom: var(--space-2);
-  animation: float 3s ease-in-out infinite;
+  
 }
 
 .zoomText {
@@ -243,7 +242,7 @@
   right: var(--space-6);
   color: var(--color-white);
   opacity: 0.75;
-  transition: opacity var(--transition-fast), transform var(--transition-spring);
+  transition: opacity var(--transition-fast), transform var(--transition-out);
   z-index: 1010;
 }
 
@@ -370,10 +369,6 @@
   to { transform: scale(1); opacity: 1; }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
 
 /* Responsive adjustments */
 @media (max-width: 900px) {

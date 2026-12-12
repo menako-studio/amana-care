@@ -86,7 +86,7 @@ export default function HeroSection() {
 
         {/* Right: Images */}
         <div className={styles.images}>
-          <div className={`${styles.imgWrapper} ${styles.imgMain} animate-float`}>
+          <div className={`${styles.imgWrapper} ${styles.imgMain}`}>
             <Image
               src="/images/daycare-children-group.webp"
               alt="Anak-anak bermain aktif bersama pengasuh di Amana Care Bintaro"
@@ -96,7 +96,7 @@ export default function HeroSection() {
               className={styles.img}
             />
           </div>
-          <div className={`${styles.imgWrapper} ${styles.imgSecond} animate-float-delayed`}>
+          <div className={`${styles.imgWrapper} ${styles.imgSecond}`}>
             <Image
               src="/images/facility-classroom.webp"
               alt="Suasana kelas dan ruang belajar Amana Care yang ceria dan edukatif"

@@ -117,7 +117,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-4);
-  transition: all var(--transition-base);
+  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base), opacity var(--transition-base);
 }
 
 .visiCard:hover {
@@ -181,12 +181,11 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  transition: all var(--transition-base);
+  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base), opacity var(--transition-base);
   height: 100%;
 }
 
 .misiCard:hover {
-  transform: translateY(-4px);
   box-shadow: var(--shadow-md);
   background: var(--color-white);
   border-color: rgba(57, 194, 231, 0.3);
@@ -212,7 +211,7 @@
   font-family: var(--font-display);
   font-weight: 800;
   font-size: var(--text-sm);
-  color: var(--color-gray-light);
+  color: var(--color-gray);
   letter-spacing: 0.05em;
   background: rgba(255, 255, 255, 0.6);
   padding: 0.2rem 0.6rem;
@@ -251,11 +250,10 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-3);
-  transition: all var(--transition-base);
+  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base), opacity var(--transition-base);
 }
 
 .teamCard:hover {
-  transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
   border-color: transparent;
 }
