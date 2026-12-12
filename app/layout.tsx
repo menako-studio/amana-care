@@ -7,7 +7,6 @@ import Footer from '@/components/layout/Footer'
 import AnnouncementBar from '@/components/layout/AnnouncementBar'
 import WhatsAppFloat from '@/components/WhatsAppFloat'
 import SmoothScroll from '@/components/layout/SmoothScroll'
-import LoadingScreen from '@/components/layout/LoadingScreen'
 import AnalyticsTracker from '@/components/analytics/AnalyticsTracker'
 
 const siteUrl = 'https://www.amanacare.id'
@@ -182,7 +181,6 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <LoadingScreen />
         <AnalyticsTracker />
         <SmoothScroll>
           <AnnouncementBar />
