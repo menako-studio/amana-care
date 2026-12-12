@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { buildPageMetadata } from '@/lib/seo'
 import Image from 'next/image'
 import { Check, Wifi, UserCheck, Wind, Baby, Zap } from 'lucide-react'
 import ScrollReveal from '@/components/ui/ScrollReveal'
@@ -6,23 +7,12 @@ import styles from './page.module.css'
 import LayananWACTA from './LayananWACTA'
 import { LayananTrackedLink } from './LayananClientButtons'
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Biaya & Paket Daycare Bintaro Sektor 7 | Amana Care',
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Biaya & Paket Daycare Bintaro Sektor 7 | Amana Care',
   description:
     'Paket daycare harian & bulanan Bintaro Sektor 7 (6 bln – 6 th) + Parents Working Space. Termasuk CCTV, makan 3x, laporan WA, & psikolog anak.',
-  alternates: {
-    canonical: 'https://www.amanacare.id/layanan',
-  },
-  openGraph: {
-    title: 'Biaya & Paket Daycare Bintaro Sektor 7 | Amana Care',
-    description:
-      'Paket daycare harian & bulanan Bintaro Sektor 7 (6 bln – 6 th) + Parents Working Space. Termasuk CCTV, makan 3x, laporan WA, & psikolog anak.',
-    url: 'https://www.amanacare.id/layanan',
-    type: 'website',
-  },
-}
+  path: '/layanan',
+})
 
 const layananJsonLd = {
   '@context': 'https://schema.org',
@@ -131,6 +121,7 @@ const daycarePackages = [
     mainFee: 'Rp 3.450.000 / bulan',
     mainFeeLabel: 'Monthly Fee',
     color: '#00B4D8',
+    ink: '#0B6A85',
   },
   {
     id: 'harian',
@@ -143,6 +134,7 @@ const daycarePackages = [
     mainFee: 'Rp 285.000 / hari',
     mainFeeLabel: 'Fee per Hari',
     color: '#FFD166',
+    ink: '#7A4F00',
   },
   {
     id: 'afterschool',
@@ -155,6 +147,7 @@ const daycarePackages = [
     mainFee: 'Rp 2.950.000 / bulan',
     mainFeeLabel: 'Monthly Fee',
     color: '#06D6A0',
+    ink: '#046B54',
   },
   {
     id: 'baby',
@@ -167,6 +160,7 @@ const daycarePackages = [
     mainFee: 'Rp 3.450.000 / bulan',
     mainFeeLabel: 'Monthly Fee',
     color: '#EF8C8C',
+    ink: '#A63D3D',
   },
   {
     id: 'dropin',
@@ -189,6 +183,7 @@ const daycarePackages = [
       { label: '5-day package', price: 'Rp 1.550.000' },
     ],
     color: '#A78BFA',
+    ink: '#6D28D9',
   },
 ]
 
@@ -211,6 +206,7 @@ const sensorySchoolPackages = [
     duration: null,
     price: null,
     color: '#EF8C8C',
+    ink: '#A63D3D',
   },
   {
     id: 'toddler-class',
@@ -221,6 +217,7 @@ const sensorySchoolPackages = [
     duration: null,
     price: null,
     color: '#A78BFA',
+    ink: '#6D28D9',
   },
 ]
 
@@ -355,19 +352,19 @@ export default function Layanan() {
                   style={{ borderTop: `4px solid ${pkg.color}`, height: '100%', display: 'flex', flexDirection: 'column' }}
                 >
                   <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>{pkg.emoji}</div>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.25rem', color: 'var(--color-text-primary)' }}>
+                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.25rem', color: 'var(--color-text)' }}>
                     {pkg.name}
                   </h3>
                   <p style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginBottom: '0.75rem' }}>
                     ⏰ {pkg.operasional}
                   </p>
-                  <p style={{ fontSize: '0.85rem', fontWeight: 600, color: pkg.color, marginBottom: '0.5rem' }}>
+                  <p style={{ fontSize: '0.85rem', fontWeight: 600, color: pkg.ink, marginBottom: '0.5rem' }}>
                     👶 Usia: {pkg.usia}
                   </p>
-                  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 auto', fontSize: '0.85rem', color: 'var(--color-text-secondary)' }}>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 auto', fontSize: '0.85rem', color: 'var(--color-charcoal-light)' }}>
                     {pkg.inclusions.map((inc) => (
                       <li key={inc} style={{ display: 'flex', gap: '0.4rem', marginBottom: '0.3rem', alignItems: 'flex-start' }}>
-                        <Check size={14} style={{ color: pkg.color, flexShrink: 0, marginTop: '2px' }} />
+                        <Check size={14} style={{ color: pkg.ink, flexShrink: 0, marginTop: '2px' }} />
                         <span>{inc}</span>
                       </li>
                     ))}
@@ -378,16 +375,16 @@ export default function Layanan() {
                         {pkg.dropinPackages.map((dp) => (
                           <div key={dp.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
                             <span style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>{dp.label}</span>
-                            <span style={{ fontSize: '0.95rem', fontWeight: 800, color: pkg.color }}>{dp.price}</span>
+                            <span style={{ fontSize: '0.95rem', fontWeight: 700, color: pkg.ink }}>{dp.price}</span>
                           </div>
                         ))}
                       </>
                     ) : (
                       <>
                         <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginBottom: '0.25rem' }}>Annual Fee (sekali bayar)</p>
-                        <p style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: '0.5rem' }}>{pkg.annualFee}</p>
+                        <p style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-text)', marginBottom: '0.5rem' }}>{pkg.annualFee}</p>
                         <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginBottom: '0.25rem' }}>{pkg.mainFeeLabel}</p>
-                        <p style={{ fontSize: '1.25rem', fontWeight: 800, color: pkg.color }}>{pkg.mainFee}</p>
+                        <p style={{ fontSize: '1.25rem', fontWeight: 700, color: pkg.ink }}>{pkg.mainFee}</p>
                       </>
                     )}
                   </div>
@@ -505,7 +502,7 @@ export default function Layanan() {
                   style={{ borderTop: `4px solid ${cls.color}` }}
                 >
                   <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>{cls.emoji}</div>
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-charcoal)', marginBottom: '0.5rem' }}>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-charcoal)', marginBottom: '0.5rem' }}>
                     {cls.name}
                   </h3>
                   <div className={styles.sensoryMeta}>
@@ -525,7 +522,7 @@ export default function Layanan() {
                     {cls.price ? (
                       <>
                         <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginBottom: '0.25rem' }}>Biaya Program</p>
-                        <p style={{ fontSize: '1.5rem', fontWeight: 800, color: cls.color }}>{cls.price}</p>
+                        <p style={{ fontSize: '1.5rem', fontWeight: 700, color: cls.ink }}>{cls.price}</p>
                       </>
                     ) : (
                       <p style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', fontStyle: 'italic' }}>Hubungi kami untuk informasi harga</p>
@@ -574,10 +571,10 @@ export default function Layanan() {
                     return (
                       <div key={feat.title} className={styles.wsFeat}>
                         <div className={styles.wsIconBox}>
-                          <Icon size={20} color="var(--color-primary)" />
+                          <Icon size={20} color="var(--color-primary-dark)" />
                         </div>
                         <div>
-                          <h4 className={styles.wsFeatTitle}>{feat.title}</h4>
+                          <h3 className={styles.wsFeatTitle}>{feat.title}</h3>
                           <p className={styles.wsFeatDesc}>{feat.desc}</p>
                         </div>
                       </div>
@@ -605,7 +602,7 @@ export default function Layanan() {
                 <div className={styles.imgWrapper}>
                   <Image
                     src="/images/assets/daycare_teachers_staff_group_photo_classroom-2.jpg"
-                    alt="Parents co-working space di Bintaro Sektor 7"
+                    alt="Tim guru Amana Care berfoto bersama di ruang kelas"
                     width={500}
                     height={400}
                     style={{ width: '100%', height: 'auto' }}

@@ -5,7 +5,7 @@
   right: 0;
   z-index: 100;
   background: var(--color-primary);
-  color: var(--color-white);
+  color: var(--color-on-primary);
   height: var(--announcement-height);
   display: flex;
   align-items: center;
@@ -37,8 +37,8 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--text-sm);
-  background: rgba(255, 255, 255, 0.2);
-  color: var(--color-white);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--color-on-primary);
   padding: 0.25rem 0.875rem;
   border-radius: var(--radius-full);
   transition: background var(--transition-fast);
@@ -47,13 +47,13 @@
 }
 
 .cta:hover {
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .close {
   position: absolute;
   right: var(--space-4);
-  color: var(--color-white);
+  color: var(--color-on-primary);
   opacity: 0.75;
   display: flex;
   align-items: center;
@@ -71,9 +71,11 @@
 }
 
 @media (max-width: 640px) {
-  .text strong {
-    display: none;
+  .bar {
+    padding: 0 var(--space-10);
   }
+  /* Keep the announcement itself; drop the secondary phrase and the button */
+  .more,
   .cta {
     display: none;
   }

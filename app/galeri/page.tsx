@@ -1,23 +1,13 @@
 import type { Metadata } from 'next'
+import { buildPageMetadata } from '@/lib/seo'
 import GaleriClient from './GaleriClient'
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Galeri Foto & Video Daycare Bintaro | Amana Care',
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Galeri Foto & Video Daycare Bintaro | Amana Care',
   description:
     'Galeri foto & video aktivitas anak, fasilitas premium, serta momen event di Amana Care Daycare & Parents Working Space Bintaro Sektor 7.',
-  alternates: {
-    canonical: 'https://www.amanacare.id/galeri',
-  },
-  openGraph: {
-    title: 'Galeri Foto & Video Daycare Bintaro | Amana Care',
-    description:
-      'Galeri foto & video aktivitas anak, fasilitas premium, serta momen event di Amana Care Daycare & Parents Working Space Bintaro Sektor 7.',
-    url: 'https://www.amanacare.id/galeri',
-    type: 'website',
-  },
-}
+  path: '/galeri',
+})
 
 const galeriJsonLd = {
   '@context': 'https://schema.org',

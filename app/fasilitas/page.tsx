@@ -1,27 +1,17 @@
 import type { Metadata } from 'next'
+import { buildPageMetadata } from '@/lib/seo'
 import Image from 'next/image'
 import { ShieldCheck, Wind, HeartHandshake, Sparkles } from 'lucide-react'
 import ScrollReveal from '@/components/ui/ScrollReveal'
 import styles from './page.module.css'
 import { FasilitasTrackedCTA } from './FasilitasCTA'
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Fasilitas Daycare Bintaro Sektor 7 & CCTV | Amana Care',
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Fasilitas Daycare Bintaro Sektor 7 & CCTV | Amana Care',
   description:
     'Fasilitas Amana Care Bintaro Sektor 7: Playroom non-toxic, ruang tidur AC, CCTV realtime, & parents co-working space nyaman dengan WiFi kencang.',
-  alternates: {
-    canonical: 'https://www.amanacare.id/fasilitas',
-  },
-  openGraph: {
-    title: 'Fasilitas Daycare Bintaro Sektor 7 & CCTV | Amana Care',
-    description:
-      'Fasilitas Amana Care Bintaro Sektor 7: Playroom non-toxic, ruang tidur AC, CCTV realtime, & parents co-working space nyaman dengan WiFi kencang.',
-    url: 'https://www.amanacare.id/fasilitas',
-    type: 'website',
-  },
-}
+  path: '/fasilitas',
+})
 
 const fasilitasJsonLd = {
   '@context': 'https://schema.org',
@@ -162,8 +152,7 @@ export default function Fasilitas() {
                     />
                   </div>
                   <div className={styles.areaContent}>
-                    <span className={styles.areaIndex}>0{i + 1}</span>
-                    <h3 className="heading-3">{area.title}</h3>
+                    <h2 className="heading-3">{area.title}</h2>
                     <p className={styles.areaDesc}>{area.desc}</p>
                   </div>
                 </div>

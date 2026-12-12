@@ -47,7 +47,6 @@ amana-care/
 │   ├── global-error.tsx        # Global error boundary handler
 │   ├── globals.css             # Design tokens, CSS custom properties, utility classes
 │   ├── layout.tsx              # Root layout (Metadata, LocalBusiness JSON-LD, Font injection, Layout wrappers)
-│   ├── loading.tsx             # Global page loading spinner UI
 │   ├── not-found.tsx           # Custom 404 page
 │   ├── robots.ts               # Dynamic robots.txt generation
 │   └── sitemap.ts              # Dynamic sitemap.xml generation
@@ -66,7 +65,6 @@ amana-care/
 │   ├── layout/                 # Shared shell layout components
 │   │   ├── AnnouncementBar.tsx # Top notification banner
 │   │   ├── Footer.tsx          # Multi-column footer & quick links
-│   │   ├── LoadingScreen.tsx   # Initial page mount loading screen
 │   │   ├── Navbar.tsx          # Responsive navbar with desktop & mobile drawer
 │   │   └── SmoothScroll.tsx    # Lenis smooth scrolling provider wrapper
 │   ├── ui/                     # Generic UI primitives

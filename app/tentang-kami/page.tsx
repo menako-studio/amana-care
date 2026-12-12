@@ -1,26 +1,16 @@
 import type { Metadata } from 'next'
+import { buildPageMetadata } from '@/lib/seo'
 import Image from 'next/image'
 import { GraduationCap, HeartPulse, Laptop, ClipboardCheck, Sparkles } from 'lucide-react'
 import ScrollReveal from '@/components/ui/ScrollReveal'
 import styles from './page.module.css'
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Tentang Amana Care | Daycare Terpercaya Bintaro Sektor 7',
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Tentang Amana Care | Daycare Terpercaya Bintaro Sektor 7',
   description:
     'Profil Amana Care Bintaro Sektor 7: Visi, misi, nilai pengasuhan Montessori, & tim pengasuh profesional pendamping tumbuh kembang anak 6 bln – 6 th.',
-  alternates: {
-    canonical: 'https://www.amanacare.id/tentang-kami',
-  },
-  openGraph: {
-    title: 'Tentang Amana Care | Daycare Terpercaya Bintaro Sektor 7',
-    description:
-      'Profil Amana Care Bintaro Sektor 7: Visi, misi, nilai pengasuhan Montessori, & tim pengasuh profesional pendamping tumbuh kembang anak 6 bln – 6 th.',
-    url: 'https://www.amanacare.id/tentang-kami',
-    type: 'website',
-  },
-}
+  path: '/tentang-kami',
+})
 
 const aboutJsonLd = {
   '@context': 'https://schema.org',
@@ -263,7 +253,6 @@ export default function TentangKami() {
                       <div className={styles.misiIconBox} style={{ background: misi.bg }}>
                         <Icon size={24} color={misi.color} />
                       </div>
-                      <span className={styles.misiNumber}>{misi.num}</span>
                     </div>
                     <h4 className={styles.misiCardTitle}>{misi.title}</h4>
                     <p className={styles.misiCardDesc}>{misi.desc}</p>

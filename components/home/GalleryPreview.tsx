@@ -28,13 +28,13 @@ const photos = [
   },
   { 
     src: '/images/assets/preschool_girl_holding_blue_paper_cone_craft.jpg', 
-    alt: 'Aktivitas melukis media kapas meningkatkan kreativitas & motorik halus anak', 
+    alt: 'Anak prasekolah memegang kerucut kertas biru hasil prakarya', 
     span: 'normal',
     objectPosition: 'center 40%'
   },
   { 
     src: '/images/assets/toddler_finger_painting_colorful_paper_plates_art.webp', 
-    alt: 'Eksplorasi bermain dan komunikasi anak-anak di area Amana Care Bintaro', 
+    alt: 'Balita melukis dengan jari di atas piring kertas berwarna', 
     span: 'wide',
     objectPosition: 'center 70%'
   },
@@ -54,7 +54,7 @@ export default function GalleryPreview() {
           <div className={styles.header}>
             <span className="section-label">📸 Galeri</span>
             <h2 className="heading-2" id="gallery-heading">
-              Momen bersama di <span style={{ color: 'var(--color-primary)' }}>Amana Care</span>
+              Momen bersama di <span style={{ color: 'var(--color-primary-dark)' }}>Amana Care</span>
             </h2>
             <p className={styles.subtitle}>
               Setiap hari adalah petualangan baru yang penuh tawa dan pembelajaran.

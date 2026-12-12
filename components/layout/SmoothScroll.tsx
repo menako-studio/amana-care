@@ -2,25 +2,32 @@
 
 import { useEffect } from 'react'
 import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
+import { setLenis } from '@/lib/lenis-instance'
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-    })
+    // Visitors who ask for less motion get native scrolling.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let lenis: Lenis | null = null
+    let rafId = 0
 
-    let rafId: number
+    if (!reduceMotion) {
+      lenis = new Lenis({
+        duration: 1.1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+      })
+      setLenis(lenis)
 
-    function raf(time: number) {
-      lenis.raf(time)
+      const raf = (time: number) => {
+        lenis?.raf(time)
+        rafId = requestAnimationFrame(raf)
+      }
       rafId = requestAnimationFrame(raf)
     }
-
-    rafId = requestAnimationFrame(raf)
 
     // Global protection against downloading photo and video assets
     const handleContextMenu = (e: MouseEvent) => {
@@ -54,7 +61,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
     return () => {
       cancelAnimationFrame(rafId)
-      lenis.destroy()
+      lenis?.destroy()
+      setLenis(null)
       document.removeEventListener('contextmenu', handleContextMenu)
       document.removeEventListener('dragstart', handleDragStart)
     }

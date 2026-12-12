@@ -87,7 +87,7 @@ export default function Footer() {
 
             {/* Navigation Column */}
             <div className={styles.col}>
-              <h3 className={styles.colTitle}>Navigasi</h3>
+              <h2 className={styles.colTitle}>Navigasi</h2>
               <ul className={styles.navList}>
                 {navLinks.map((link) => (
                   <li key={link.href}>
@@ -101,7 +101,7 @@ export default function Footer() {
 
             {/* Contact Column */}
             <div className={styles.col}>
-              <h3 className={styles.colTitle}>Kontak</h3>
+              <h2 className={styles.colTitle}>Kontak</h2>
               <ul className={styles.contactList}>
                 <li className={styles.contactItem}>
                   <MapPin size={16} className={styles.contactIcon} />
@@ -152,7 +152,7 @@ export default function Footer() {
 
             {/* CTA Column */}
             <div className={styles.col}>
-              <h3 className={styles.colTitle}>Mulai Sekarang</h3>
+              <h2 className={styles.colTitle}>Mulai Sekarang</h2>
               <p className={styles.ctaText}>
                 Konsultasikan kebutuhan penitipan anak Anda bersama kami.
               </p>

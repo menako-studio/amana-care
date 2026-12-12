@@ -90,7 +90,7 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
   background: rgba(0, 180, 216, 0.12);
-  color: var(--color-primary-dark);
+  color: var(--color-primary-ink);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-full);
   width: fit-content;
@@ -98,7 +98,7 @@
 
 .badgeYellow {
   background: rgba(255, 209, 102, 0.25);
-  color: #B8820A;
+  color: #7A4F00;
 }
 
 .p {
@@ -246,7 +246,7 @@
   border-radius: var(--radius-2xl);
   padding: var(--space-12) var(--space-8);
   text-align: center;
-  color: var(--color-white);
+  color: var(--color-on-primary);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -256,7 +256,7 @@
 
 .ctaCardTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--text-2xl);
   max-width: 520px;
   line-height: 1.3;
@@ -264,7 +264,7 @@
 
 .ctaCardText {
   font-size: var(--text-sm);
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--color-on-primary);
   max-width: 460px;
   line-height: 1.6;
   margin-bottom: var(--space-2);
@@ -333,14 +333,9 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: all var(--transition-spring);
   height: 100%;
 }
 
-.videoProgramCard:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-md);
-}
 
 .videoCardWrapper {
   position: relative;
@@ -361,7 +356,7 @@
   position: absolute;
   top: var(--space-4);
   left: var(--space-4);
-  background: rgba(0, 180, 216, 0.85);
+  background: var(--color-primary-ink);
   color: var(--color-white);
   font-family: var(--font-display);
   font-weight: 700;
@@ -381,7 +376,7 @@
 
 .videoCardTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--text-lg);
   color: var(--color-charcoal);
 }
@@ -420,14 +415,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  transition: all var(--transition-spring);
   height: 100%;
 }
 
-.sensoryCard:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-md);
-}
 
 .sensoryMeta {
   display: flex;

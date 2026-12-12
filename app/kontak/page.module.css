@@ -81,7 +81,7 @@
 
 .infoTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--text-xl);
   color: var(--color-charcoal);
   margin-bottom: var(--space-6);
@@ -130,14 +130,14 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--text-sm);
-  color: var(--color-primary-dark);
+  color: var(--color-primary-ink);
   display: inline-block;
   margin-top: 2px;
   transition: color var(--transition-fast);
 }
 
 .infoLink:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-ink);
 }
 
 .mapWrapper {
@@ -165,7 +165,7 @@
 
 .formTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--text-2xl);
   color: var(--color-charcoal);
 }
@@ -205,7 +205,7 @@
   font-family: var(--font-body);
   font-size: var(--text-sm);
   color: var(--color-charcoal);
-  transition: all var(--transition-base);
+  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base), opacity var(--transition-base);
 }
 
 .input:focus {
@@ -233,7 +233,7 @@
 
 .successTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--text-xl);
   color: var(--color-charcoal);
 }
@@ -277,7 +277,6 @@
   border-radius: var(--radius-xl);
   border: 1px solid var(--color-border);
   overflow: hidden;
-  cursor: pointer;
   transition: border-color var(--transition-base);
 }
 
@@ -300,17 +299,27 @@
 }
 
 .faqAnswer {
-  height: 0;
-  overflow: hidden;
-  transition: height var(--transition-base);
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--transition-out),
+    visibility 0s linear 250ms;
 }
 
 .faqOpen .faqAnswer {
-  height: auto;
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
 }
 
 .faqAnswerInner {
-  padding: 0 var(--space-6) var(--space-5);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faqAnswerInner p {
+  padding: var(--space-4) var(--space-6) var(--space-5);
   font-size: var(--text-sm);
   color: var(--color-gray);
   line-height: 1.7;
@@ -353,13 +362,13 @@
   font-size: var(--text-sm);
   color: var(--color-gray);
   border-radius: var(--radius-lg);
-  transition: all var(--transition-base);
+  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base), opacity var(--transition-base);
   text-align: center;
 }
 
 .methodBtnActive {
   background: var(--color-primary);
-  color: var(--color-white);
+  color: var(--color-on-primary);
   box-shadow: var(--shadow-sm);
 }
 

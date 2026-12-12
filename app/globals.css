@@ -10,6 +10,9 @@
   --color-primary-light: #86DDF4; /* Natural/Soft Blue */
   --color-primary-dark: #1988A7;  /* Sky Blue Dark (optimized for readability/hover) */
   --color-primary-pale: #D5F7FE;  /* Sky Blue Pale */
+  --color-primary-hover: #2AB0D6; /* Hover fill for primary buttons (charcoal text 6.7:1) */
+  --color-primary-ink: #0B6A85;   /* Primary as small text on light surfaces (>=5.4:1 on cream/white/pale) */
+  --color-on-primary: var(--color-charcoal); /* Text on primary fills (white on #39C2E7 is only 2.1:1) */
   --color-yellow: #FFD166;        
   --color-yellow-dark: #F4B63D;
   --color-coral: #F27455;         /* Burnt Sienna */
@@ -22,7 +25,7 @@
   --color-white: #FFFFFF;
   --color-charcoal: #1A1A2E;
   --color-charcoal-light: #2D2D44;
-  --color-gray: #6B7280;
+  --color-gray: #636977;         /* >=4.7:1 on cream, cream-dark and light-gray */
   --color-gray-light: #9CA3AF;
   --color-light-gray: #F3F4F6;
   --color-border: #E5E7EB;
@@ -33,9 +36,8 @@
   --color-text-muted: var(--color-gray);
   --color-surface: var(--color-white);
 
-  /* Typography */
-  --font-display: 'Quicksand', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  /* Typography: --font-display / --font-body come from next/font (lib/fonts.ts),
+     which includes size-adjusted fallbacks that prevent layout shift on load. */
 
   /* Type Scale */
   --text-xs: 0.75rem;
@@ -86,7 +88,9 @@
   --transition-fast: 150ms ease;
   --transition-base: 300ms ease;
   --transition-slow: 500ms ease;
-  --transition-spring: 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Ease-out for UI motion; overshoot is reserved for single, deliberate moments */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-out: 250ms var(--ease-out);
 
   /* Layout */
   --max-width: 1280px;
@@ -102,7 +106,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -160,7 +163,7 @@ ul, ol {
 /* --- Typography Utility --- */
 .heading-display {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: var(--color-charcoal);
@@ -168,7 +171,7 @@ ul, ol {
 
 .heading-1 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2.5rem, 6vw, var(--text-7xl));
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -176,7 +179,7 @@ ul, ol {
 
 .heading-2 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(1.75rem, 4vw, var(--text-4xl));
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -194,7 +197,7 @@ ul, ol {
 }
 
 .text-primary {
-  color: var(--color-primary);
+  color: var(--color-primary-ink);
 }
 
 /* --- Button Components --- */
@@ -208,7 +211,12 @@ ul, ol {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--text-base);
-  transition: all var(--transition-spring);
+  transition:
+    transform var(--transition-out),
+    box-shadow var(--transition-out),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
   white-space: nowrap;
   position: relative;
   overflow: hidden;
@@ -216,14 +224,14 @@ ul, ol {
 
 .btn-primary {
   background: var(--color-primary);
-  color: var(--color-white);
+  color: var(--color-on-primary);
   box-shadow: var(--shadow-primary);
 }
 
 .btn-primary:hover {
-  background: var(--color-primary-dark);
-  transform: translateY(-4px) scale(1.03);
-  box-shadow: 0 12px 40px rgba(0, 180, 216, 0.35);
+  background: var(--color-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 180, 216, 0.3);
 }
 
 .btn-outline {
@@ -234,18 +242,18 @@ ul, ol {
 
 .btn-outline:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
-  transform: translateY(-4px) scale(1.03);
+  color: var(--color-primary-ink);
+  transform: translateY(-2px);
 }
 
 .btn-white {
   background: var(--color-white);
-  color: var(--color-primary);
+  color: var(--color-primary-ink);
 }
 
 .btn-white:hover {
   background: var(--color-cream);
-  transform: translateY(-4px) scale(1.03);
+  transform: translateY(-2px);
 }
 
 .btn-sm {
@@ -264,12 +272,6 @@ ul, ol {
   border-radius: var(--radius-2xl);
   padding: var(--space-8);
   box-shadow: var(--shadow-md);
-  transition: all var(--transition-spring);
-}
-
-.card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: var(--shadow-lg);
 }
 
 /* --- Section Utilities --- */
@@ -299,7 +301,7 @@ ul, ol {
   font-size: var(--text-sm);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--color-primary);
+  color: var(--color-primary-ink);
   background: rgba(0, 180, 216, 0.1);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-full);
@@ -364,10 +366,6 @@ ul, ol {
   to { transform: translateX(-50%); }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
-}
 
 @keyframes pulse-ring {
   0% { transform: scale(0.8); opacity: 0.8; }
@@ -379,17 +377,24 @@ ul, ol {
   to { transform: rotate(360deg); }
 }
 
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
 
-.animate-float-delayed {
-  animation: float 4s ease-in-out infinite 1.5s;
+/* --- Reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* --- Focus States --- */
 *:focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 3px solid var(--color-primary-dark);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
@@ -427,12 +432,12 @@ ul, ol {
 
 .badge-primary {
   background: rgba(0, 180, 216, 0.15);
-  color: var(--color-primary-dark);
+  color: var(--color-primary-ink);
 }
 
 .badge-yellow {
   background: rgba(255, 209, 102, 0.25);
-  color: #B8820A;
+  color: #7A4F00;
 }
 
 /* --- Divider --- */

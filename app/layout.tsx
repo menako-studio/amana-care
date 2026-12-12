@@ -7,10 +7,10 @@ import Footer from '@/components/layout/Footer'
 import AnnouncementBar from '@/components/layout/AnnouncementBar'
 import WhatsAppFloat from '@/components/WhatsAppFloat'
 import SmoothScroll from '@/components/layout/SmoothScroll'
-import LoadingScreen from '@/components/layout/LoadingScreen'
 import AnalyticsTracker from '@/components/analytics/AnalyticsTracker'
+import { DEFAULT_OG_IMAGE, SITE_URL } from '@/lib/seo'
 
-const siteUrl = 'https://www.amanacare.id'
+const siteUrl = SITE_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -58,21 +58,14 @@ export const metadata: Metadata = {
     title: 'Daycare Bintaro & Parents Working Space | Amana Care',
     description:
       'Daycare Bintaro Sektor 7 & Parents Working Space untuk anak 6 bulan – 6 th. CCTV realtime, makan 3x, psikolog anak, & co-working space terintegrasi.',
-    images: [
-      {
-        url: '/images/og-amanacare.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Amana Care Daycare & Parents Working Space Bintaro Sektor 7',
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Daycare Bintaro & Parents Working Space | Amana Care',
     description:
       'Daycare Bintaro Sektor 7 & Parents Working Space untuk anak 6 bulan – 6 th. CCTV realtime, makan 3x, psikolog anak, & co-working space.',
-    images: ['/images/og-amanacare.jpg'],
+    images: [DEFAULT_OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -182,7 +175,6 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <LoadingScreen />
         <AnalyticsTracker />
         <SmoothScroll>
           <AnnouncementBar />

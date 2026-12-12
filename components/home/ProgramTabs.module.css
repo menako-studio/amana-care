@@ -40,16 +40,16 @@
   color: var(--color-charcoal);
   background: var(--color-white);
   cursor: pointer;
-  transition: all var(--transition-base);
+  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base), opacity var(--transition-base);
 }
 
 .tab:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-ink);
 }
 
 .tabActive {
-  color: var(--color-white) !important;
+  color: var(--color-on-primary) !important;
   border-color: transparent !important;
 }
 
@@ -62,7 +62,7 @@
   border-radius: var(--radius-2xl);
   border: 1px solid;
   padding: var(--space-10);
-  transition: all var(--transition-base);
+  transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base), opacity var(--transition-base);
 }
 
 .panelGrid {
@@ -84,7 +84,7 @@
 
 .panelTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--text-3xl);
   color: var(--color-charcoal);
 }
@@ -143,7 +143,7 @@
 
 .visualTitle {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--text-xl);
   color: var(--color-charcoal);
 }
@@ -177,7 +177,7 @@
 
 .vsNum {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 700;
   font-size: var(--text-2xl);
   line-height: 1;
 }
@@ -229,4 +229,14 @@
     flex-direction: column;
     text-align: center;
   }
+}
+
+/* Answer to a click: a quick cross-fade, no vertical travel */
+.panelSwap {
+  animation: panelSwap 180ms ease-out both;
+}
+
+@keyframes panelSwap {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

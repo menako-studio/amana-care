@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import styles from './Navbar.module.css'
 import { trackCTAClick } from '@/lib/analytics'
+import { lockSmoothScroll } from '@/lib/lenis-instance'
 
 const navLinks = [
   { href: '/tentang-kami', label: 'Tentang Kami' },
@@ -34,7 +35,11 @@ export default function Navbar() {
     } else {
       document.body.style.overflow = ''
     }
-    return () => { document.body.style.overflow = '' }
+    lockSmoothScroll(menuOpen)
+    return () => {
+      document.body.style.overflow = ''
+      lockSmoothScroll(false)
+    }
   }, [menuOpen])
 
   const navClass = [
@@ -95,7 +100,11 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile Overlay Menu */}
-      <div className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`} aria-hidden={!menuOpen}>
+      <div
+        className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}
+        data-mobile-menu
+        inert={!menuOpen}
+      >
         <div className={styles.mobileMenuInner}>
           <nav className={styles.mobileLinks}>
             {navLinks.map((link, i) => (
@@ -118,7 +127,7 @@ export default function Navbar() {
                   trackCTAClick('Navbar Mobile Daftar Sekarang', '/kontak')
                 }}
               >
-                Daftar Sekarang 🎉
+                Daftar Sekarang
               </Link>
             </div>
           </nav>

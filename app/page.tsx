@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { buildPageMetadata } from '@/lib/seo'
 import HeroSection from '@/components/home/HeroSection'
 import TrustTicker from '@/components/home/TrustTicker'
 import MissionSection from '@/components/home/MissionSection'
@@ -10,23 +11,12 @@ import GalleryPreview from '@/components/home/GalleryPreview'
 import VideoReels from '@/components/home/VideoReels'
 import ContactSection from '@/components/home/ContactSection'
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Daycare Bintaro Sektor 7 Terbaik Anak 6 Bln – 6 Th | Amana Care',
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Daycare Bintaro Sektor 7 Terbaik Anak 6 Bln – 6 Th | Amana Care',
   description:
     'Daycare Bintaro Sektor 7 terbaik untuk anak 6 bulan – 6 tahun. Dilengkapi CCTV realtime, laporan WA, makan 3x, psikolog anak, & parents co-working space.',
-  alternates: {
-    canonical: 'https://www.amanacare.id',
-  },
-  openGraph: {
-    title: 'Daycare Bintaro Sektor 7 Terbaik Anak 6 Bln – 6 Th | Amana Care',
-    description:
-      'Daycare Bintaro Sektor 7 terbaik untuk anak 6 bulan – 6 tahun. Dilengkapi CCTV realtime, laporan WA, makan 3x, psikolog anak, & parents co-working space.',
-    url: 'https://www.amanacare.id',
-    type: 'website',
-  },
-}
+  path: '/',
+})
 
 // JSON-LD: FAQPage & WebPage (meningkatkan peluang FAQ rich snippet di Google Search Console)
 const homeJsonLd = {

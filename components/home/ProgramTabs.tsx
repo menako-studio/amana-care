@@ -22,6 +22,7 @@ const programs = [
       'Dukungan ASI & MPASI',
     ],
     color: '#00B4D8',
+    ink: '#0B6A85',
     bg: 'rgba(0, 180, 216, 0.08)',
     desc: 'Di usia 6 bulan – 1 tahun, kami menyediakan lingkungan yang penuh kasih dengan stimulasi sensorik yang tepat, rutinitas yang konsisten, dan pengasuhan personal.',
   },
@@ -40,6 +41,7 @@ const programs = [
       'Pengenalan alam & lingkungan',
     ],
     color: '#FFD166',
+    ink: '#7A4F00',
     bg: 'rgba(255, 209, 102, 0.12)',
     desc: 'Masa batita adalah periode emas perkembangan bahasa dan motorik. Program kami dirancang untuk stimulasi optimal melalui bermain yang terstruktur dan bebas.',
   },
@@ -58,6 +60,7 @@ const programs = [
       'Proyek kolaborasi & presentasi',
     ],
     color: '#06D6A0',
+    ink: '#046B54',
     bg: 'rgba(6, 214, 160, 0.10)',
     desc: 'Di usia 3–6 tahun, anak Anda siap belajar lebih banyak. Program pra-sekolah kami mempersiapkan mereka secara akademik dan emosional untuk jenjang SD.',
   },
@@ -74,7 +77,7 @@ export default function ProgramTabs() {
           <div className={styles.header}>
             <span className="section-label">🎯 Program Kami</span>
             <h2 className="heading-2" id="program-heading">
-              Program untuk <span style={{ color: 'var(--color-primary)' }}>setiap usia</span>
+              Program untuk <span style={{ color: 'var(--color-primary-dark)' }}>setiap usia</span>
             </h2>
             <p className={styles.subtitle}>
               Kurikulum yang disesuaikan dengan tahap perkembangan anak, bukan one-size-fits-all.
@@ -107,9 +110,10 @@ export default function ProgramTabs() {
         </ScrollReveal>
 
         {/* Tab Content */}
-        <ScrollReveal key={activeTab} direction="up" delay={50}>
+        <ScrollReveal direction="up">
           <div
-            className={styles.panel}
+            key={active.id}
+            className={`${styles.panel} ${styles.panelSwap}`}
             role="tabpanel"
             id={`panel-${active.id}`}
             aria-labelledby={`tab-${active.id}`}
@@ -120,13 +124,13 @@ export default function ProgramTabs() {
               <div className={styles.panelInfo}>
                 <span className={styles.panelEmoji}>{active.emoji}</span>
                 <h3 className={styles.panelTitle}>{active.title}</h3>
-                <p className={styles.panelSubtitle} style={{ color: active.color }}>{active.subtitle}</p>
+                <p className={styles.panelSubtitle} style={{ color: active.ink }}>{active.subtitle}</p>
                 <p className={styles.panelDesc}>{active.desc}</p>
 
                 <ul className={styles.features}>
                   {active.features.map((feat) => (
                     <li key={feat} className={styles.feature}>
-                      <CheckCircle size={18} style={{ color: active.color, flexShrink: 0 }} />
+                      <CheckCircle size={18} style={{ color: active.ink, flexShrink: 0 }} />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -138,25 +142,25 @@ export default function ProgramTabs() {
                 <div className={styles.visualCard} style={{ borderColor: active.color + '30' }}>
                   <div className={styles.visualEmoji}>{active.emoji}</div>
                   <p className={styles.visualTitle}>{active.title}</p>
-                  <p className={styles.visualTag} style={{ color: active.color }}>Amana Care</p>
+                  <p className={styles.visualTag} style={{ color: active.ink }}>Amana Care</p>
                   <div className={styles.visualDivider} style={{ background: active.color }} />
                   <div className={styles.visualStats}>
                     <div className={styles.visualStat}>
-                      <span className={styles.vsNum} style={{ color: active.color }}>
+                      <span className={styles.vsNum} style={{ color: active.ink }}>
                         {active.id === 'infant' ? '6–12' : active.id === 'toddler' ? '1–3' : '3–6'}
                       </span>
                       <span className={styles.vsLabel}>{active.id === 'infant' ? 'Bulan' : 'Tahun'}</span>
                     </div>
                     <div className={styles.vsDivider} />
                     <div className={styles.visualStat}>
-                      <span className={styles.vsNum} style={{ color: active.color }}>
+                      <span className={styles.vsNum} style={{ color: active.ink }}>
                         {active.features.length}
                       </span>
                       <span className={styles.vsLabel}>Program</span>
                     </div>
                     <div className={styles.vsDivider} />
                     <div className={styles.visualStat}>
-                      <span className={styles.vsNum} style={{ color: active.color }}>12</span>
+                      <span className={styles.vsNum} style={{ color: active.ink }}>12</span>
                       <span className={styles.vsLabel}>Jam/Hari</span>
                     </div>
                   </div>
