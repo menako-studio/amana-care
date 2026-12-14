@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { GraduationCap, HeartPulse, Laptop, ClipboardCheck, Sparkles } from 'lucide-react'
 import ScrollReveal from '@/components/ui/ScrollReveal'
 import styles from './page.module.css'
+import InViewVideo from '@/components/ui/InViewVideo'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Tentang Amana Care | Daycare Terpercaya Bintaro Sektor 7',
@@ -291,16 +292,11 @@ export default function TentangKami() {
             
             <ScrollReveal direction="right" className={styles.teamIntroVideoCol} delay={100}>
               <div className={styles.videoCard}>
-                <video 
-                  src="/videos/amanacare-about-meet-the-team.webm" 
+                <InViewVideo
+                  src="/videos/amanacare-about-meet-the-team.webm"
+                  poster="/videos/posters/amanacare-about-meet-the-team.jpg"
                   className={styles.introVideo}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  controls
-                  controlsList="nodownload"
-                  preload="metadata"
+                  label="Video perkenalan tim Amana Care"
                 />
                 <span className={styles.videoTag}>🎬 Meet the Team</span>
               </div>
