@@ -5,6 +5,7 @@ import { Play, Volume2, VolumeX, X, ZoomIn } from 'lucide-react'
 import ScrollReveal from '@/components/ui/ScrollReveal'
 import styles from './VideoReels.module.css'
 import { trackVideoEvent } from '@/lib/analytics'
+import { posterFor } from '@/lib/video'
 
 export interface Reel {
   id: string
@@ -194,10 +195,11 @@ export default function VideoReels({ filterCategory, limit, showTitle = true }: 
                     ref={el => { videoRefs.current[reel.id] = el }}
                     src={reel.src}
                     className={styles.video}
+                    poster={posterFor(reel.src)}
                     loop
                     muted
                     playsInline
-                    preload="metadata"
+                    preload="none"
                     onContextMenu={(e) => e.preventDefault()}
                   />
 

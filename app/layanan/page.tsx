@@ -6,6 +6,7 @@ import ScrollReveal from '@/components/ui/ScrollReveal'
 import styles from './page.module.css'
 import LayananWACTA from './LayananWACTA'
 import { LayananTrackedLink } from './LayananClientButtons'
+import InViewVideo from '@/components/ui/InViewVideo'
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Biaya & Paket Daycare Bintaro Sektor 7 | Amana Care',
@@ -430,16 +431,11 @@ export default function Layanan() {
             <ScrollReveal direction="up" delay={50}>
               <div className={styles.videoProgramCard}>
                 <div className={styles.videoCardWrapper}>
-                  <video 
+                  <InViewVideo
                     src="/videos/amanacare-curriculum-montessori-practical-life.webm"
+                    poster="/videos/posters/amanacare-curriculum-montessori-practical-life.jpg"
                     className={styles.programVideo}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    controls
-                    controlsList="nodownload"
-                    preload="metadata"
+                    label="Video kurikulum Montessori Practical Life"
                   />
                   <span className={styles.videoBadge}>Montessori Curriculum</span>
                 </div>
@@ -456,16 +452,11 @@ export default function Layanan() {
             <ScrollReveal direction="up" delay={150}>
               <div className={styles.videoProgramCard}>
                 <div className={styles.videoCardWrapper}>
-                  <video 
+                  <InViewVideo
                     src="/videos/amanacare-program-baby-sensory-play.webm"
+                    poster="/videos/posters/amanacare-program-baby-sensory-play.jpg"
                     className={styles.programVideo}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    controls
-                    controlsList="nodownload"
-                    preload="metadata"
+                    label="Video program baby sensory play"
                   />
                   <span className={styles.videoBadge}>Baby Stimulation</span>
                 </div>
